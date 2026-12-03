@@ -4,6 +4,8 @@
 [![Django](https://img.shields.io/badge/Django-Framework-092E20)](https://www.djangoproject.com/)
 [![OpenAI](https://img.shields.io/badge/OpenAI-GPT--3.5-412991)](https://openai.com/)
 
+111學年度第2學期「資訊管理專題」（MI651G）專題競賽初賽成果展示。
+
 ## 專案目的
 
 本專案的主要目的是利用 **gpt-3.5-turbo** (未使用 **gpt-3.5-turbo-16k**) 自行生成一個完整的電商購物網站系統。這個系統將展示如何利用 GPT-3.5 模型自動生成可運行的網站框架與功能，並以糕點訂購為主題，讓顧客可以在線選擇與訂購糕點。
@@ -22,8 +24,40 @@
 ## 備註
 
 - 該專案中的資料夾內的資料僅供展示使用，並不代表實際的生產資料庫。
-- 「查看過去訂單」（`view_order`）尚未完成：路由已建立，但缺少 `view_order.html` 模板，頁面上也沒有入口。
 - 本專案是展示如何運用 AI 工具來自動化開發過程，並以糕點電商為主題。
+
+## 系統設計
+
+### 購物流程
+
+```
+註冊（建立 User + Member + 一張未結帳訂單）
+  └─▶ 瀏覽商品（首頁／菜單）
+        └─▶ 加入購物車：取得或建立「未結帳」訂單，累加 OrderItem 數量與小計
+              └─▶ 購物車：檢視、移除品項，顯示總金額
+                    └─▶ 結帳：確認聯絡資訊後，將訂單狀態改為已結帳
+```
+
+### 資料模型
+
+| Model | 欄位 | 說明 |
+|-------|------|------|
+| `Pastry` | 名稱、分類（cake／pie／cookie）、介紹、價格、圖片 | 商品，圖片存放於 `media/images/` |
+| `Member` | 對應 Django `User`（一對一）、聯絡電話 | 擴充會員資料 |
+| `Order` | 會員、日期、狀態（是否已結帳）、總金額 | 每位會員同時只有一張未結帳訂單，作為購物車 |
+| `OrderItem` | 訂單、商品、數量、小計 | 訂單明細 |
+
+### 主要頁面
+
+| 網址（`/pastry/` 之下） | 功能 |
+|------|------|
+| `/`、`menu/` | 首頁與商品菜單 |
+| `register/`、`login/`、`logout/` | 註冊、登入、登出（使用 Django 內建驗證） |
+| `add_to_cart/`、`cart/`、`remove_from_cart/<id>/` | 加入、檢視、移除購物車品項 |
+| `checkout/` | 結帳 |
+| `edit_profile/` | 修改帳號與聯絡電話 |
+
+購物車、結帳與修改資料都以 `@login_required` 保護；後台（`/admin/`）用來管理商品。
 
 ## 專案結構
 
@@ -65,4 +99,4 @@ python manage.py runserver
 
 - 前台：<http://127.0.0.1:8000/pastry/>
 - 後台：<http://127.0.0.1:8000/admin/>，新增商品時圖片可選 `src/media/images/` 裡的檔案，名稱與介紹可參考 `database/product-descriptions.docx`。
-- 資料庫 `db.sqlite3` 不在版本控制內，第一次執行需先 `migrate` 並自行新增商品。
+- 第一次執行請先 `migrate`，再到後台新增商品。
