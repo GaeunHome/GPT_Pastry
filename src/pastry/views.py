@@ -24,7 +24,9 @@ def cart(request):
     except Member.DoesNotExist:
         return redirect('login')
     order_items = OrderItem.objects.filter(order__member=user, order__status=False)
-    total_price = Order.objects.get(member=user, status=False).total_price
+    # 結帳後沒有未結帳訂單時，購物車視為空的（原本 get() 會拋 DoesNotExist）
+    order = Order.objects.filter(member=user, status=False).first()
+    total_price = order.total_price if order else 0
     return render(request, 'cart.html', {'order_items': order_items, 'total_price': total_price})
 
 @login_required 
@@ -72,7 +74,8 @@ def checkout(request):
         user = request.user
         contact_number = Member.objects.get(user=user).contact_number
         order_items = OrderItem.objects.filter(order__member=request.user, order__status=False)
-        total_price = Order.objects.get(member=request.user, status=False).total_price
+        order = Order.objects.filter(member=request.user, status=False).first()
+        total_price = order.total_price if order else 0
         return render(request, 'checkout.html', {'order_items': order_items, 'contact_number': contact_number, 'user': user, 'total_price': total_price})
     
 def login_view(request): 

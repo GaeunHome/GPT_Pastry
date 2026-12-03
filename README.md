@@ -22,13 +22,14 @@
 ## 備註
 
 - 該專案中的資料夾內的資料僅供展示使用，並不代表實際的生產資料庫。
+- 「查看過去訂單」（`view_order`）尚未完成：路由已建立，但缺少 `view_order.html` 模板，頁面上也沒有入口。
 - 本專案是展示如何運用 AI 工具來自動化開發過程，並以糕點電商為主題。
 
 ## 專案結構
 
 ```
 GPT_Pastry/
-├── Project/
+├── src/
 │   ├── manage.py               # Django 管理指令
 │   ├── Project/                # Django 專案設定
 │   │   ├── settings.py
@@ -41,11 +42,13 @@ GPT_Pastry/
 │   │   ├── urls.py
 │   │   ├── views.py
 │   │   └── migrations/
-│   ├── static/                 # 靜態資源
-│   │   └── css/
+│   ├── static/                 # 靜態資源（Bootstrap 4、jQuery、CSS、Logo）
 │   ├── templates/              # 模板
 │   └── media/                  # 商品圖片
 │       └── images/
+├── database/
+│   └── product-descriptions.docx  # 初賽展示用的商品名稱與介紹
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
@@ -53,8 +56,13 @@ GPT_Pastry/
 ## 快速開始
 
 ```bash
-cd Project
-pip install django
+pip install -r requirements.txt
+cd src
 python manage.py migrate
+python manage.py createsuperuser   # 建立後台帳號，用來新增商品
 python manage.py runserver
 ```
+
+- 前台：<http://127.0.0.1:8000/pastry/>
+- 後台：<http://127.0.0.1:8000/admin/>，新增商品時圖片可選 `src/media/images/` 裡的檔案，名稱與介紹可參考 `database/product-descriptions.docx`。
+- 資料庫 `db.sqlite3` 不在版本控制內，第一次執行需先 `migrate` 並自行新增商品。
