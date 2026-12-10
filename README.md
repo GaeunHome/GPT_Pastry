@@ -19,7 +19,7 @@
 1. **商品展示**：顯示所有可選擇的糕點商品。
 2. **購物車功能**：用戶可以將商品加入購物車並進行結帳。
 3. **會員系統**：用戶可以註冊帳戶、登入和管理個人資料。
-4. **訂單管理**：用戶可以查看過去的訂單並追蹤其狀態。
+4. **訂單管理**：用戶可以查看過去的訂單並追蹤其狀態。目前只有 `view_order/<id>/` 路由，它要用的頁面 `templates/view_order.html` 還沒完成，開啟會出現找不到模板的錯誤；也還沒有列出所有訂單的頁面。
 
 ## 備註
 
@@ -55,7 +55,8 @@
 | `register/`、`login/`、`logout/` | 註冊、登入、登出（使用 Django 內建驗證） |
 | `add_to_cart/`、`cart/`、`remove_from_cart/<id>/` | 加入、檢視、移除購物車品項 |
 | `checkout/` | 結帳 |
-| `edit_profile/` | 修改帳號與聯絡電話 |
+| `edit_profile/` | 修改姓名、Email 與聯絡電話（帳號名稱不能改） |
+| `view_order/<id>/` | 查看單筆訂單（已有路由，頁面尚未完成） |
 
 購物車、結帳與修改資料都以 `@login_required` 保護；後台（`/admin/`）用來管理商品。
 
@@ -100,3 +101,4 @@ python manage.py runserver
 - 前台：<http://127.0.0.1:8000/pastry/>
 - 後台：<http://127.0.0.1:8000/admin/>，新增商品時圖片可選 `src/media/images/` 裡的檔案，名稱與介紹可參考 `database/product-descriptions.docx`。
 - 第一次執行請先 `migrate`，再到後台新增商品。
+- `SECRET_KEY` 會先讀環境變數 `DJANGO_SECRET_KEY`，沒設定時使用 `settings.py` 裡僅供開發用的金鑰。部署到正式環境時一定要設定這個環境變數（例如 `export DJANGO_SECRET_KEY='一串夠長的隨機字串'`），並把 `settings.py` 的 `DEBUG` 改成 `False`、在 `ALLOWED_HOSTS` 填入網域。
