@@ -90,6 +90,8 @@ GPT_Pastry/
 
 ## 快速開始
 
+需要 Python 3.10 以上（Django 5.2 的要求）。
+
 ```bash
 pip install -r requirements.txt
 cd src
